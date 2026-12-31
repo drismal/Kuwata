@@ -1,0 +1,43 @@
+name: Windows preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/preview.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: ./tools/package.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: Kuwata-*.zip*
+          if-no-files-found: error
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: preview
+      - name: Publish tested preview once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum -c *.sha256
+          gh release create v0.2.0-preview.1 Kuwata-*.zip* --target "$GITHUB_SHA" --prerelease --title "Kuwata 0.2.0 preview 1 · Windows x64" --notes "Extract the ZIP and open Kuwata.exe. Choose Файл → Демо / Synthetic demo to try the example without scans. Russian UI with bilingual instructions in START.md. Unsigned experimental build for synthetic testing only. No clinical validation."
