@@ -415,6 +415,21 @@ public partial class MainWindow : Window
         Viewport.ZoomExtents();
     }
 
+    private void Demo_Click(object sender, RoutedEventArgs e)
+    {
+        if (MessageBox.Show(this,
+            "Заменить текущий проект учебным? Несохранённые изменения будут потеряны.\nReplace this project with the demo? Unsaved changes will be lost.",
+            "Kuwata", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No)
+            != MessageBoxResult.Yes) return;
+
+        _picking = null;
+        _project = DemoCase.Create();
+        _path = null;
+        ProjectToUi();
+        Recalculate(showErrors: true);
+        Viewport.ZoomExtents();
+    }
+
     private void Open_Click(object sender, RoutedEventArgs e)
     {
         var dlg = new OpenFileDialog { Filter = $"Проект Kuwata (*{ProjectFile.Extension})|*{ProjectFile.Extension}" };

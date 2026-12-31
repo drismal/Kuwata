@@ -2,6 +2,30 @@
 
 Kuwata is a Windows desktop prototype for dental technicians. It imports aligned jaw scans (STL/OBJ), models jaw motion and exports a calculated occlusal surface as STL. The [calculation library](src/Kuwata.Core) is independent of the WPF viewer, so developers can check the geometry without a scanner or patient data.
 
+## Try the synthetic demo
+
+[Windows previews](https://github.com/drismal/Kuwata/releases) · [First run in English and Russian](START.md) · [Changes](CHANGELOG.md)
+
+Build from source below if no preview is available. Start a fresh session and choose **Файл → Демо / Synthetic demo**. Confirm the prompt to load landmarks without a scan. The example replaces the current case.
+
+| Right-side angle | Expected |
+| --- | ---: |
+| Working | 20° |
+| Balancing | 42.5° |
+| Protrusive | 45° |
+| Deployment | 117.5° |
+
+[Regression test](tests/Kuwata.Core.Tests/DemoCaseTests.cs) checks these values after saving and reopening the case. Use synthetic data only. The UI is primarily in Russian.
+
+## Contributing
+
+Run `dotnet test tests/Kuwata.Core.Tests -c Release` with .NET 8. For a numerical change, include the input units, a worked example and a regression test. For UI changes, describe how to reproduce the change on Windows. Keep personal and clinical data out of commits and issues.
+
+## License
+
+The [MIT license](LICENSE) covers original project code and tests. It does not grant rights to third-party material, book excerpts in the method notes, or bundled dependencies. See the corresponding upstream licenses.
+
+
 **Try a reference calculation** with the .NET 8 SDK from the repository root.
 
 ```sh
