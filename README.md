@@ -1,4 +1,20 @@
-# Kuwata — функциональная окклюзионная поверхность по методике М. Куваты
+# Kuwata · Dental occlusion modelling
+
+Kuwata is a Windows desktop prototype for dental technicians. It imports aligned jaw scans (STL/OBJ), models jaw motion and exports a calculated occlusal surface as STL. The [calculation library](src/Kuwata.Core) is independent of the WPF viewer, so developers can check the geometry without a scanner or patient data.
+
+**Try a reference calculation** with the .NET 8 SDK from the repository root.
+
+```sh
+dotnet test tests/Kuwata.Core.Tests -c Release --filter FullyQualifiedName~ControlExample_Matches_HandCalculation
+```
+
+The [test](tests/Kuwata.Core.Tests/KuwataAnglesTests.cs) sets both sagittal paths to 45° and guidance angles to 40°, 40° and 45°. It checks the right working, balancing and protrusive slopes against 20°, 42.5° and 45°, respectively. This checks the implementation against a worked example and does not establish clinical validity.
+
+[Method notes (RU)](docs/KUWATA_METHOD.md) · [Design decisions (RU)](docs/DECISIONS.md) · [Build and tests](https://github.com/drismal/Kuwata/actions/workflows/build.yml)
+
+**Reporting a discrepancy** — [open an issue](https://github.com/drismal/Kuwata/issues/new) with synthetic inputs, units, expected and actual values, and the commit you tested. Please omit patient data and scans.
+
+## Kuwata — функциональная окклюзионная поверхность по методике М. Куваты
 
 Desktop-приложение (Windows, .NET 8, WPF) для зубного техника: по суставным параметрам пациента,
 сведённой паре сканов челюстей и размерам центрального резца рассчитывает наклоны скатов
@@ -26,7 +42,7 @@ Desktop-приложение (Windows, .NET 8, WPF) для зубного тех
 - Экспорт STL в координатах исходных сканов (exocad / 3Shape) или артикулятора,
   JSON с настройками Artex CR и матрицей переноса.
 
-## Не входит в v0.1 (следующие этапы)
+## Ограничения текущей версии
 Адаптация зубов из библиотеки, виртуальный FGP для верхних зубов, просмотр DICOM.
 
 ## Сборка
@@ -34,7 +50,7 @@ Desktop-приложение (Windows, .NET 8, WPF) для зубного тех
 dotnet test tests/Kuwata.Core.Tests     # ядро — собирается и тестируется на любой ОС
 dotnet run --project src/Kuwata.App     # приложение — только Windows
 ```
-Готовая сборка для Windows — артефакт `Kuwata-win-x64` в GitHub Actions (workflow `build`).
+После успешной сборки [GitHub Actions](https://github.com/drismal/Kuwata/actions/workflows/build.yml) сохраняет `Kuwata-win-x64` на ограниченный срок. Если срок истёк, используйте команды выше.
 
 ## Система координат
 X — вправо (сторона пациента), Y — вперёд, Z — вверх, мм. Начало — середина шарнирной оси.
